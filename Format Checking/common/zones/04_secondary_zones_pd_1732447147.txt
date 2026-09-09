@@ -1,7 +1,3 @@
-inline_script = {
-  script = bpv_merger_of_rules/toggled_code
-  code = "
-
 zone_foundry_arcology = {
 	inline_script = {
 		script = zones/shared_industrial_foundry_zone
@@ -28,13 +24,8 @@ zone_foundry_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_foundry_01
-		ag_double_zone_foundry_02
-		ag_double_zone_foundry_03
-	}
 }
+
 zone_factory_arcology = {
 	inline_script = {
 		script = zones/shared_industrial_factory_zone
@@ -60,13 +51,8 @@ zone_factory_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_factory_01
-		ag_double_zone_factory_02
-		ag_double_zone_factory_03
-	}
 }
+
 zone_research_arcology = {
 	inline_script = {
 		script = zones/shared_research_zone
@@ -94,13 +80,8 @@ zone_research_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_research_01
-		ag_double_zone_research_02
-		ag_double_zone_research_03
-	}
 }
+
 zone_research_physics_arcology = {
 	inline_script = {
 		script = zones/shared_research_physics_zone
@@ -132,13 +113,8 @@ zone_research_physics_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_research_physics_01
-		ag_double_zone_research_physics_02
-		ag_double_zone_research_physics_03
-	}
 }
+
 zone_research_society_arcology = {
 	inline_script = {
 		script = zones/shared_research_society_zone
@@ -170,13 +146,8 @@ zone_research_society_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_research_society_01
-		ag_double_zone_research_society_02
-		ag_double_zone_research_society_03
-	}
 }
+
 zone_research_engineering_arcology = {
 	inline_script = {
 		script = zones/shared_research_engineering_zone
@@ -208,13 +179,8 @@ zone_research_engineering_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_research_engineering_01
-		ag_double_zone_research_engineering_02
-		ag_double_zone_research_engineering_03
-	}
 }
+
 zone_unity_arcology = {
 	inline_script = {
 		script = zones/shared_unity_zone
@@ -245,11 +211,9 @@ zone_unity_arcology = {
 	convert_to = {
 		zone_unity_spiritualist_arcology
 		zone_unity_bio_trophy_arcology
-		ag_double_zone_unity_01
-		ag_double_zone_unity_02
-		ag_double_zone_unity_03
 	}
 }
+
 zone_unity_spiritualist_arcology = {
 	inline_script = {
 		script = zones/shared_unity_spiritualist_zone
@@ -281,11 +245,9 @@ zone_unity_spiritualist_arcology = {
 	convert_to = {
 		zone_unity_arcology
 		zone_unity_bio_trophy_arcology
-		ag_double_zone_unity_spiritualist_01
-		ag_double_zone_unity_spiritualist_02
-		ag_double_zone_unity_spiritualist_03
 	}
 }
+
 zone_unity_bio_trophy_arcology = {
 	inline_script = {
 		script = zones/shared_unity_bio_trophy_zone
@@ -315,14 +277,9 @@ zone_unity_bio_trophy_arcology = {
 	convert_to = {
 		zone_unity_arcology
 		zone_unity_spiritualist_arcology
-		ag_double_zone_unity_01
-		ag_double_zone_unity_02
-		ag_double_zone_unity_03
-		ag_double_zone_unity_spiritualist_01
-		ag_double_zone_unity_spiritualist_02
-		ag_double_zone_unity_spiritualist_03
 	}
 }
+
 zone_fortress_arcology = {
 	inline_script = {
 		script = zones/shared_fortress_zone
@@ -348,13 +305,8 @@ zone_fortress_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_fortress_01
-		ag_double_zone_fortress_02
-		ag_double_zone_fortress_03
-	}
 }
+
 zone_trade_arcology = {
 	inline_script = {
 		script = zones/shared_trade_zone
@@ -381,14 +333,4 @@ zone_trade_arcology = {
 	inline_script = {
 		script = zones/shared_arcology_zone_modifiers
 	}
-
-	convert_to = {
-		ag_double_zone_trade_01
-		ag_double_zone_trade_02
-		ag_double_zone_trade_03
-	}
-}
-
-  "
-  toggle = @has_planetary_diversity_more_arcologies
 }

@@ -65,9 +65,7 @@ district_acot_soulsphere_city = {
 		}
 		produces = {
 			trigger = {
-				owner = {
-					is_regular_empire = yes
-				}
+				owner = { is_regular_empire = yes }
 			}
 			consumer_goods = 1500
 		}
@@ -552,6 +550,7 @@ district_acot_soulsphere_fortress = {
 		}
 	}
 }
+
 district_acot_soulsphere_stellarite = {
 	base_buildtime = 15
 	is_capped_by_modifier = no

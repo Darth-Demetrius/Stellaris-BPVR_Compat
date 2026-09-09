@@ -4,7 +4,7 @@ inline_script = {
 zone_ark_research_unity = {
 	icon = GFX_district_specialization_ark_research_unity_consumer_goods
 	base_buildtime = @zone_buildtime
-	potential = { 
+	potential = {
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -12,9 +12,9 @@ zone_ark_research_unity = {
 			}
 		}
 	}
-	
+
 	show_in_tech = tech_primitive_universities
-	unlock = { 
+	unlock = {
 		owner = { has_technology = tech_primitive_universities }
 		hidden_trigger = {
 			owner = {
@@ -64,8 +64,8 @@ zone_ark_research_unity = {
 	}
 	triggered_district_planet_modifier = {
 		potential = {
-			owner = { 
-				has_technology = tech_primitive_universities 
+			owner = {
+				has_technology = tech_primitive_universities
 				not = { has_technology = tech_basic_science_lab_1 }
 			}
 		}
@@ -163,7 +163,7 @@ zone_ark_research_unity = {
 		}
 		job_trader_add = 20
 	}
-	
+
 
 	planet_modifier = {
 		zone_building_slots_add = @BPV_ZONE_SLOT
@@ -182,7 +182,7 @@ zone_ark_research_unity = {
 zone_ark_industrial = {
 	icon = GFX_district_specialization_ark_research_alloys_support
 	base_buildtime = @zone_buildtime
-	potential = { 
+	potential = {
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -190,9 +190,9 @@ zone_ark_industrial = {
 			}
 		}
 	}
-	
+
 	show_in_tech = tech_interplanetary_commerce
-	unlock = { 
+	unlock = {
 		owner = { has_technology = tech_interplanetary_commerce }
 		hidden_trigger = {
 			owner = {
@@ -258,7 +258,7 @@ zone_ark_industrial = {
 		}
 		job_foundry_add = 30
 	}
-	
+
 	triggered_district_planet_modifier = {
 		potential = {
 			exists = owner
@@ -323,7 +323,7 @@ zone_ark_industrial = {
 		}
 		job_artisan_drone_add = 30
 	}
-	
+
 	triggered_district_planet_modifier = {
 		potential = {
 			exists = owner
@@ -349,7 +349,7 @@ zone_ark_industrial = {
 		}
 		job_primitive_laborer_add = 10
 	}
-	
+
 	triggered_district_planet_modifier = {
 		potential = {
 			exists = owner
@@ -419,7 +419,7 @@ zone_ark_industrial = {
 zone_ark_research_unity_gestalt = {
 	icon = GFX_district_specialization_ark_research_unity_consumer_goods
 	base_buildtime = @zone_buildtime
-	potential = { 
+	potential = {
 		owner = { has_technology = tech_basic_science_lab_1 }
 		hidden_trigger = {
 			owner = {
@@ -429,7 +429,7 @@ zone_ark_research_unity_gestalt = {
 		}
 	}
 
-	unlock = { 
+	unlock = {
 		owner = { has_technology = tech_basic_science_lab_1 }
 		hidden_trigger = {
 			owner = {
@@ -502,7 +502,7 @@ zone_ark_research_unity_gestalt = {
 zone_ark_foundry = {
 	icon = GFX_district_specialization_ark_research_alloys_support
 	base_buildtime = @zone_buildtime
-	potential = { 
+	potential = {
 		owner = { has_technology = tech_basic_industry }
 		hidden_trigger = {
 			owner = {
@@ -512,7 +512,7 @@ zone_ark_foundry = {
 		}
 	}
 
-	unlock = { 
+	unlock = {
 		owner = { has_technology = tech_basic_industry }
 		hidden_trigger = {
 			owner = {
@@ -577,53 +577,6 @@ zone_ark_foundry = {
 
 	ai_priority = 8
 }
-
-zone_ark_military_eco = {
-	inline_script = {
-		script = zones/shared_ark_foundry_zone
-		AMOUNT = @scaling_district_2_jobs
-		LARGE_AMOUNT = @scaling_district_1_job
-	}
-
-	show_in_tech = tech_primitive_space_age_weapons
-	show_tech_unlock_if = {
-		is_nomadic = yes
-		NOT = { has_origin = origin_forever_cruise }
-	}
-
-	swap_type = district_ark_military_industrial
-	swap_type_weight = 5
-
-	zone_sets = {
-		ark_military
-	}
-}
-
-
-zone_ark_food = {
-	inline_script = {
-		script = zones/shared_food_zone
-		AMOUNT = @base_rural_nomad_district_jobs
-	}
-
-	zone_sets = {
-		ark_basic
-	}
-
-	show_in_tech = tech_food_processing_1
-	unlock = { 
-		owner = { 
-			OR = {
-				has_technology = tech_primitive_arkship 
-				has_technology = tech_food_processing_1
-			}
-		}
-	}
-
-	swap_type = district_ark_food
-	swap_type_weight = 5
-}
-
 
   "
   toggle = @has_ecc_cog

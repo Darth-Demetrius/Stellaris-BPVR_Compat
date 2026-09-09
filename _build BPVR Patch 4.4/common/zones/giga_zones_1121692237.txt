@@ -1,35 +1,13 @@
 inline_script = {
   script = bpv_merger_of_rules/toggled_code
   code = "
-
-zone_empty_giga = {
-    icon = GFX_diplomatic_weight_large
-    potential = {
-        always = yes
-    }
-    unlock = {
-        always = yes
-    }
-
-    resources = {
-        category = planet_districts
-        cost = {
-            minerals = 0
-        }
-    }
-
-    max_buildings = 0
-
-    ai_priority = 1
-}
-
 zone_default_giga = {
 	icon = GFX_diplomatic_weight_large
 	base_buildtime = @zone_buildtime
-	potential = { 
+	potential = {
 	}
 
-	unlock = { 
+	unlock = {
 		NOT = {
 			has_designation = col_resort
 		}
@@ -71,583 +49,11 @@ zone_default_giga = {
 	ai_priority = 0
 }
 
-
-
-zone_alderson_housing_optimization = {
-	icon = GFX_district_specialization_urban
-	base_buildtime = @zone_buildtime
-
-	potential = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	unlock = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	resources = {
-		category = planet_zones
-		cost = {
-			minerals = @zone_cost
-		}
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	included_building_sets = {
-		government
-        urban
-	}
-
-	planet_modifier = {
-		planet_housing_mult = 0.15
-		planet_amenities_mult = 0.15
-	}
-
-	ai_priority = 15
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_infrastructure_optimization = {
-	icon = GFX_district_specialization_bureaucrat
-	base_buildtime = @zone_buildtime
-
-	potential = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	unlock = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	resources = {
-		category = planet_zones
-		cost = {
-			minerals = @zone_cost
-		}
-	}
-
-	included_building_sets = {
-		government
-        urban
-	}
-
-	planet_modifier = {
-		planet_building_build_speed_mult = 0.15
-		planet_decision_enact_speed_mult = 0.15
-	}
-
-	ai_priority = 15
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_pop_growth = {
-	icon = GFX_district_specialization_healthcare
-	base_buildtime = @zone_buildtime
-
-	potential = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	unlock = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	resources = {
-		category = planet_zones
-		cost = {
-			minerals = @zone_cost
-		}
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	include = {    
-		building_fe_assembly_1
-		building_fe_assembly_2
-		building_fe_clinic_1
-		building_fe_clinic_2
-		building_genomic_facility
-	}
-
-	included_building_sets = {
-		government
-        urban
-	}
-
-	planet_modifier = {
-		logistic_growth_mult = 0.15
-		planet_pop_assembly_mult = 0.15
-		bonus_pop_growth_mult = 0.15
-	}
-
-	ai_priority = 15
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_housing = {
-	icon = GFX_district_specialization_urban
-	base_buildtime = @zone_buildtime
-
-	potential = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	unlock = { 
-		hidden_trigger = { exists = owner }
-		owner = {
-			is_wilderness_empire = no
-		}
-	}
-
-	resources = {
-		category = planet_zones
-		cost = {
-			minerals = @zone_cost
-		}
-	}
-
-	included_building_sets = {
-		urban
-	}
-
-	district_planet_modifier = {
-		planet_housing_add = 5000
-	}
-
-	ai_priority = 15
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_research_physics = {
-	inline_script = {
-		script = zones/alderson/research_physics_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_research_society = {
-	inline_script = {
-		script = zones/alderson/research_society_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_research_engineering = {
-	inline_script = {
-		script = zones/alderson/research_engineering_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_research = {
-	inline_script = {
-		script = zones/alderson/research_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs_third
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_unity = {
-	inline_script = {
-		script = zones/alderson/unity_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-    convert_to = {
-        zone_alderson_unity_spiritualist
-        zone_alderson_unity_servitor
-    }
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_unity_spiritualist = {
-	inline_script = {
-		script = zones/alderson/unity_spiritualist_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-    convert_to = {
-        zone_alderson_unity
-        zone_alderson_unity_servitor
-    }
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_unity_servitor = {
-	inline_script = {
-		script = zones/alderson/unity_servitor_zone_alderson
-		AMOUNT = @[ giga_alderson_district_jobs * 5 ]
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-    convert_to = {
-        zone_alderson_unity
-        zone_alderson_unity_spiritualist
-    }
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_cg = {
-	inline_script = {
-		script = zones/alderson/industrial_factory_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	potential = { owner = { country_uses_consumer_goods = yes } }
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_alloys = {
-	inline_script = {
-		script = zones/alderson/industrial_foundry_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_energy = {
-	inline_script = {
-		script = zones/alderson/energy_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_food = {
-	inline_script = {
-		script = zones/alderson/food_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	potential = { owner = { country_uses_food = yes } }
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_factory = {
-	inline_script = {
-		script = zones/alderson/industrial_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs_half
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_fortress = {
-	inline_script = {
-		script = zones/alderson/fortress_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_alderson_trade = {
-	inline_script = {
-		script = zones/alderson/trade_zone_alderson
-		AMOUNT = @giga_alderson_district_jobs
-	}
-
-	zone_sets = {
-		alderson
-	}
-
-	ai_priority = 15
-
-
-
-	ai_weight_coefficient = 1.1
-}
-
-zone_maginot_housing = {
-	inline_script = {
-		script = zones/maginot/housing_zone_maginot
-	}
-}
-
-zone_maginot_entertainment = {
-	inline_script = {
-		script = zones/maginot/entertainment_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_entertainment = {
-	inline_script = {
-		script = zones/maginot/entertainment_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_logistics = {
-	inline_script = {
-		script = zones/maginot/logistics_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_logistics = {
-	inline_script = {
-		script = zones/maginot/logistics_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_shield_generators = {
-	inline_script = {
-		script = zones/maginot/shield_generators_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_shield_generators = {
-	inline_script = {
-		script = zones/maginot/shield_generators_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_orbital_defense_grids = {
-	inline_script = {
-		script = zones/maginot/orbital_defense_grids_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-
-}
-zone_maginot_ringworld_orbital_defense_grids = {
-	inline_script = {
-		script = zones/maginot/orbital_defense_grids_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_specialized_training_facilities = {
-	inline_script = {
-		script = zones/maginot/training_facilities_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_specialized_training_facilities = {
-	inline_script = {
-		script = zones/maginot/training_facilities_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_recovery_zones = {
-	inline_script = {
-		script = zones/maginot/recovery_zones_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_recovery_zone_soldier_jobs_add
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_recovery_zones = {
-	inline_script = {
-		script = zones/maginot/recovery_zones_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_recovery_zone_soldier_jobs_add_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_killing_fields = {
-	inline_script = {
-		script = zones/maginot/killing_fields_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_killing_fields = {
-	inline_script = {
-		script = zones/maginot/killing_fields_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-zone_maginot_fortified_trenches = {
-	inline_script = {
-		script = zones/maginot/fortified_trenches_zone_maginot
-		is_maginot_ring = no
-		jobs = @maginot_jobs_add_zone
-		housing_inline_type = city_non_urban
-	}
-}
-zone_maginot_ringworld_fortified_trenches = {
-	inline_script = {
-		script = zones/maginot/fortified_trenches_zone_maginot
-		is_maginot_ring = yes
-		jobs = @maginot_jobs_add_zone_ringworld
-		housing_inline_type = ring_world
-	}
-}
-
-
 zone_squareworld_livingmetal = {
     icon = GFX_district_specialization_minerals
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_squareworld_habitable
         hidden_trigger = {
             exists = owner
@@ -657,7 +63,7 @@ zone_squareworld_livingmetal = {
         }
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_squareworld_habitable
         hidden_trigger = {
             exists = owner
@@ -676,7 +82,7 @@ zone_squareworld_livingmetal = {
 
     inline_script = {
         script = jobs/zone_miner_add
-        AMOUNT = 200 
+        AMOUNT = 200
     }
 
     triggered_planet_modifier = {
@@ -804,6 +210,7 @@ zone_giga_flusion_fort = {
 		text = zone_cannot_be_rebuilt
 	}
 }
+
 zone_giga_flusion_fort_wilderness = {
     icon = GFX_district_specialization_fortress
     base_buildtime = @zone_buildtime
@@ -882,7 +289,7 @@ zone_giga_flusion_energy = {
     icon = GFX_district_specialization_energy
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -890,7 +297,7 @@ zone_giga_flusion_energy = {
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -945,18 +352,19 @@ zone_giga_flusion_energy = {
 		zone_giga_flusion_energy_wilderness
     }
 }
+
 zone_giga_flusion_energy_wilderness = {
     icon = GFX_district_specialization_energy
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		owner = {
 			is_wilderness_empire = yes
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -1008,14 +416,14 @@ zone_giga_flusion_mining = {
     icon = GFX_district_specialization_minerals
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		owner = {
 			is_wilderness_empire = no
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -1068,18 +476,19 @@ zone_giga_flusion_mining = {
 		zone_giga_flusion_mining_wilderness
     }
 }
+
 zone_giga_flusion_mining_wilderness = {
     icon = GFX_district_specialization_minerals
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		owner = {
 			is_wilderness_empire = yes
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -1129,14 +538,14 @@ zone_giga_flusion_farming = {
     icon = GFX_district_specialization_food
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		owner = {
 			is_wilderness_empire = no
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -1191,18 +600,19 @@ zone_giga_flusion_farming = {
 		zone_giga_flusion_farming_wilderness
     }
 }
+
 zone_giga_flusion_farming_wilderness = {
     icon = GFX_district_specialization_food
     base_buildtime = @zone_buildtime
 
-    potential = { 
+    potential = {
         is_planet_class = pc_flusion_gaia_ecu
 		owner = {
 			is_wilderness_empire = yes
 		}
     }
 
-    unlock = { 
+    unlock = {
         is_planet_class = pc_flusion_gaia_ecu
 		exists = owner
 		owner = {
@@ -1249,6 +659,7 @@ zone_giga_flusion_farming_wilderness = {
 		zone_giga_flusion_farming
     }
 }
+
   "
   toggle = @has_gigastructures
 }

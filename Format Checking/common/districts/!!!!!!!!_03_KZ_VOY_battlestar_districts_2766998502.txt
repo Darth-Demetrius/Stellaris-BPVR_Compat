@@ -1,0 +1,39 @@
+inline_script = {
+  script = bpv_merger_of_rules/toggled_code
+  code = "
+district_KZ_VOY_battlestar_city = { #栖居环区
+	overlay_icon = GFX_district_government
+	gridbox = district_city
+	base_buildtime = @KZ_VOY_district_buildtime_standard_city
+	is_uncapped = { always = yes }
+	exempt_from_ai_planet_specialization = yes
+	inline_script = { script = districts/BPV_district_slots  GOVERNMENT = slot_KZ_VOY_city_government SLOT1 = slot_KZ_VOY_battlestar_city SLOT2 = slot_KZ_VOY_battlestar_city SLOT3 = slot_KZ_VOY_battlestar_city SLOT4 = slot_KZ_VOY_battlestar_city SLOT5 = slot_KZ_VOY_battlestar_city SLOT6 = slot_KZ_VOY_battlestar_city SLOT7 = slot_KZ_VOY_battlestar_city SLOT8 = slot_KZ_VOY_battlestar_city SLOT9 = slot_KZ_VOY_battlestar_city SLOT10 = slot_KZ_VOY_battlestar_city }
+	triggered_name = {
+		trigger = { owner = { KZ_VOY_is_spiritualist = yes } }
+		text = KZ_VOY_city_temple_fortress
+	}
+	triggered_name = { text = KZ_VOY_city_fortress }
+	show_on_uncolonized = { uses_district_set = KZ_VOY_battlestar }
+	potential = { uses_district_set = KZ_VOY_battlestar }
+	resources = {
+		category = planet_districts_cities
+		cost = { alloys = @KZ_VOY_district_cost_standard }
+		upkeep = { energy = @KZ_VOY_district_upkeep_standard }
+	}
+	planet_modifier = {
+		planet_housing_add = @KZ_VOY_district_housing_city
+		planet_amenities_add = @KZ_VOY_district_housing_city
+		pop_happiness = @KZ_VOY_district_happiness
+		job_KZ_VOY_fortress_commander_add = 1
+		job_KZ_VOY_enforcer_add = 20
+		job_KZ_VOY_soldier_add = 179
+	}
+	inline_script = { script = districts/KZ_VOY_on_city }
+	triggered_desc = { text = job_KZ_VOY_fortress_commander_effect_desc }
+	triggered_desc = { text = job_KZ_VOY_enforcer_effect_desc }
+	triggered_desc = { text = job_KZ_VOY_soldier_effect_desc }
+}
+
+  "
+  toggle = @vte_mod
+}
