@@ -15,7 +15,12 @@ zone_ark_research_unity = {
 
 	show_in_tech = tech_primitive_universities
 	unlock = {
-		owner = { has_technology = tech_primitive_universities }
+		owner = {
+			OR = {
+				has_technology = tech_primitive_universities
+				has_technology = tech_primitive_synapses
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -65,8 +70,11 @@ zone_ark_research_unity = {
 	triggered_district_planet_modifier = {
 		potential = {
 			owner = {
-				has_technology = tech_primitive_universities
-				not = { has_technology = tech_basic_science_lab_1 }
+				OR = {
+					has_technology = tech_primitive_universities
+					has_technology = tech_primitive_synapses
+				}
+				NOT = { has_technology = tech_basic_science_lab_1 }
 			}
 		}
 		job_primitive_researcher_2_add = 10
@@ -114,11 +122,9 @@ zone_ark_research_unity = {
 		potential = {
 			exists = owner
 			owner = {
-				has_valid_civic = civic_machine_servitor
-				is_nomadic = yes
 				OR = {
-					NOT = { has_origin = origin_forever_cruise }
-					has_country_flag = forever_cruise_over
+					is_hospitality_servitor_empire = yes
+					is_hospitality_machine_cult_machine = yes
 				}
 			}
 		}
@@ -193,7 +199,12 @@ zone_ark_industrial = {
 
 	show_in_tech = tech_interplanetary_commerce
 	unlock = {
-		owner = { has_technology = tech_interplanetary_commerce }
+		owner = {
+			OR = {
+				has_technology = tech_interplanetary_commerce
+				has_origin_primitive_player = no
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -238,7 +249,10 @@ zone_ark_industrial = {
 			exists = owner
 			owner = {
 				is_gestalt = no
-				has_technology = tech_ship_armor_1
+				OR = {
+					has_technology = tech_ship_armor_1
+					has_origin_primitive_player = no
+				}
 			}
 			planet_is_habitat_equivalent = no
 			planet_is_ecu_equivalent = no
@@ -251,7 +265,10 @@ zone_ark_industrial = {
 		potential = {
 			exists = owner
 			owner = {
-				has_technology = tech_ship_armor_1
+				OR = {
+					has_technology = tech_ship_armor_1
+					has_origin_primitive_player = no
+				}
 				is_regular_empire = yes
 				is_nomadic = yes
 			}
@@ -290,7 +307,10 @@ zone_ark_industrial = {
 			exists = owner
 			owner = {
 				is_regular_empire = yes
-				has_technology = tech_basic_industry
+				OR = {
+					has_technology = tech_basic_industry
+					has_origin_primitive_player = no
+				}
 			}
 			planet_is_habitat_equivalent = no
 			planet_is_ecu_equivalent = no
@@ -305,7 +325,10 @@ zone_ark_industrial = {
 			owner = {
 				is_nomadic = yes
 				is_gestalt = no
-				has_technology = tech_basic_industry
+				OR = {
+					has_technology = tech_basic_industry
+					has_origin_primitive_player = no
+				}
 			}
 		}
 		job_artisan_add = 30
@@ -318,7 +341,10 @@ zone_ark_industrial = {
 				is_gestalt = yes
 				is_nomadic = yes
 				country_uses_consumer_goods = yes
-				has_technology = tech_basic_industry
+				OR = {
+					has_technology = tech_basic_industry
+					has_origin_primitive_player = no
+				}
 			}
 		}
 		job_artisan_drone_add = 30
@@ -330,6 +356,7 @@ zone_ark_industrial = {
 			owner = {
 				is_regular_empire = yes
 				NOT = { has_technology = tech_basic_industry }
+				any_situation = { is_situation_type = PrimPlayer_situation }
 			}
 			planet_is_habitat_equivalent = no
 			planet_is_ecu_equivalent = no
@@ -345,6 +372,7 @@ zone_ark_industrial = {
 				is_nomadic = yes
 				is_gestalt = no
 				NOT = { has_technology = tech_basic_industry }
+				any_situation = { is_situation_type = PrimPlayer_situation }
 			}
 		}
 		job_primitive_laborer_add = 10
@@ -420,7 +448,12 @@ zone_ark_research_unity_gestalt = {
 	icon = GFX_district_specialization_ark_research_unity_consumer_goods
 	base_buildtime = @zone_buildtime
 	potential = {
-		owner = { has_technology = tech_basic_science_lab_1 }
+		owner = {
+			OR = {
+				has_technology = tech_basic_science_lab_1
+				has_origin_primitive_player = no
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -430,7 +463,12 @@ zone_ark_research_unity_gestalt = {
 	}
 
 	unlock = {
-		owner = { has_technology = tech_basic_science_lab_1 }
+		owner = {
+			OR = {
+				has_technology = tech_basic_science_lab_1
+				has_origin_primitive_player = no
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -503,7 +541,12 @@ zone_ark_foundry = {
 	icon = GFX_district_specialization_ark_research_alloys_support
 	base_buildtime = @zone_buildtime
 	potential = {
-		owner = { has_technology = tech_basic_industry }
+		owner = {
+			OR = {
+				has_technology = tech_basic_industry
+				has_origin_primitive_player = no
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes
@@ -513,7 +556,12 @@ zone_ark_foundry = {
 	}
 
 	unlock = {
-		owner = { has_technology = tech_basic_industry }
+		owner = {
+			OR = {
+				has_technology = tech_basic_industry
+				has_origin_primitive_player = no
+			}
+		}
 		hidden_trigger = {
 			owner = {
 				is_nomadic = yes

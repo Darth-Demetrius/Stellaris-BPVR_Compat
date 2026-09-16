@@ -680,5 +680,5 @@ district_rw_city = {
 }
 
   "
-  toggle = @max_unlocked_council_positions
+  toggle = @VOPE_installed
 }

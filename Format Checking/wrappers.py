@@ -32,6 +32,6 @@ HEADER_RE = re.compile(
 
 FOOTER_RE = re.compile(
 	rb'\r?\n\s*"\r?\n'
-	rb'\s*toggle\s*=\s*([^/r/n]*)\r?\n'
+	rb'\s*toggle\s*=\s*([^\r\n]*)\r?\n'
 	rb'\s*\}\s*\Z'
 )
