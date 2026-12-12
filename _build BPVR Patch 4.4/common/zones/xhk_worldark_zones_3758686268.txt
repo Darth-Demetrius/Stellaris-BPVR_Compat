@@ -34,11 +34,27 @@ zone_xhk_worldark_voidforge = {
     }
 
     planet_modifier = {
-        planet_metallurgists_minerals_upkeep_add = 1.5
         planet_metallurgists_alloys_produces_add = 0.75
         ship_armor_from_metallurgists = 0.02
         ship_hardening_from_metallurgists = 0.01
     }
+
+	triggered_planet_modifier = {
+		potential = {
+			industrial_jobs_are_catalytic_trigger = no
+		}
+		modifier = {
+			planet_metallurgists_minerals_upkeep_add = 1.5
+		}
+	}
+	triggered_planet_modifier = {
+		potential = {
+			industrial_jobs_are_catalytic_trigger = yes
+		}
+		modifier = {
+			planet_metallurgists_food_upkeep_add = 2.25
+		}
+	}
 
     inline_script = {
         script = jobs/zone_foundry_add
@@ -163,6 +179,7 @@ zone_xhk_worldark_reactspeed = {
         fallen_empire_generator
     }
     planet_modifier = {
+		planet_technician_energy_produces_add = -2
         ship_speed_from_technicians = 0.05
     }
     inline_script = {
@@ -201,6 +218,7 @@ zone_xhk_worldark_reactspeed_penrose = {
 		fallen_empire_generator
 	}
 	planet_modifier = {
+		planet_technician_energy_produces_add = -2
 		ship_speed_from_technicians = 0.05
 	}
 	inline_script = {
@@ -795,9 +813,45 @@ zone_xhk_worldark_refinery = {
     ai_priority = 10
 }
 
+zone_xhk_worldark_supertensiles = {
+	icon = GFX_giga_district_specialization_supertensiles
+	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_24 }
+
+	included_building_sets = {
+		giga_supertensile
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+			}
+		}
+		modifier = {
+			job_giga_megaengineer_add = 100
+		}
+	}
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		modifier = {
+			job_giga_megaengineer_drone_add = 100
+		}
+	}
+
+	zone_sets = {
+		xhk_worldark_supertensiles
+	}
+}
+
 zone_xhk_worldark_negativemass = {
 	icon = GFX_giga_district_specialization_negative_mass
-	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_24 }
+	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_25 }
 
 	include = {
 		building_giga_institute_1
@@ -846,7 +900,7 @@ zone_xhk_worldark_negativemass = {
 zone_xhk_worldark_ordinance_naval = {
     icon = GFX_district_specialization_ark_military
     empire_limit = { base = 5 }
-    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_25 }
+    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_26 }
 
     included_building_sets = {
         foundry
@@ -860,8 +914,8 @@ zone_xhk_worldark_ordinance_naval = {
 
     planet_modifier = {
         planet_soldiers_alloys_upkeep_add = 0.25
-        naval_cap_from_shipwright = 2
-        ship_build_speed_from_shipwright = 0.015
+        naval_cap_from_shipwright = @arkship_zone_naval_cap_from_shipwright
+        ship_build_speed_from_shipwright = @arkship_zone_build_speed_from_shipwright
     }
 
     zone_sets = {
@@ -878,7 +932,7 @@ zone_xhk_worldark_ordinance_naval = {
 zone_xhk_worldark_ordinance_missile_silos = {
     planet_limit = 1
     icon = GFX_district_specialization_missile
-    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_26 }
+    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_27 }
 
     included_building_sets = {
         fortress
@@ -890,9 +944,9 @@ zone_xhk_worldark_ordinance_missile_silos = {
     }
 
     planet_modifier = {
-        planet_soldiers_alloys_upkeep_add = 0.15
+        planet_soldiers_alloys_upkeep_add = 0.25
 		planet_soldiers_volatile_motes_upkeep_add = 0.15
-		weapon_explosive_from_soldiers = 0.05
+		weapon_explosive_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
 	}
 
     zone_sets = {
@@ -909,7 +963,7 @@ zone_xhk_worldark_ordinance_missile_silos = {
 zone_xhk_worldark_ordinance_ammunition_lines = {
     planet_limit = 1
     icon = GFX_district_specialization_gun
-    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_27 }
+    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_28 }
 
     included_building_sets = {
         fortress
@@ -921,9 +975,9 @@ zone_xhk_worldark_ordinance_ammunition_lines = {
     }
 
     planet_modifier = {
-        planet_soldiers_alloys_upkeep_add = 0.15
+        planet_soldiers_alloys_upkeep_add = 0.25
 		planet_soldiers_volatile_motes_upkeep_add = 0.15
-        weapon_kinetic_from_soldiers = 0.05
+        weapon_kinetic_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
     }
 
     zone_sets = {
@@ -940,7 +994,7 @@ zone_xhk_worldark_ordinance_ammunition_lines = {
 zone_xhk_worldark_ordinance_laser_capacitors = {
     planet_limit = 1
     icon = GFX_district_specialization_laser
-    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_28 }
+    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_29 }
 
     included_building_sets = {
         fortress
@@ -952,9 +1006,9 @@ zone_xhk_worldark_ordinance_laser_capacitors = {
     }
 
     planet_modifier = {
-        planet_soldiers_alloys_upkeep_add = 0.15
+        planet_soldiers_alloys_upkeep_add = 0.25
 		planet_soldiers_rare_crystals_upkeep_add = 0.15
-        weapon_energy_from_soldiers = 0.05
+        weapon_energy_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
     }
 
     zone_sets = {
@@ -971,7 +1025,7 @@ zone_xhk_worldark_ordinance_laser_capacitors = {
 zone_xhk_worldark_ordinance_flight_decks = {
     planet_limit = 1
     icon = GFX_district_specialization_fighter
-    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_29 }
+    inline_script = { script = bpv_replace/xhk_worldark_zones_inline_30 }
 
     included_building_sets = {
         fortress
@@ -983,9 +1037,9 @@ zone_xhk_worldark_ordinance_flight_decks = {
     }
 
     planet_modifier = {
-        planet_soldiers_alloys_upkeep_add = 0.15
+        planet_soldiers_alloys_upkeep_add = 0.25
 		planet_soldiers_exotic_gases_upkeep_add = 0.15
-        weapon_strike_craft_from_soldiers = 0.05
+        weapon_strike_craft_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
     }
 
     zone_sets = {
@@ -999,9 +1053,48 @@ zone_xhk_worldark_ordinance_flight_decks = {
     ai_priority = 10
 }
 
+zone_xhk_worldark_ordinance_full_batteries = {
+	planet_limit = 1
+	icon = GFX_district_specialization_fortress
+	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_31 }
+
+	included_building_sets = {
+		fortress
+	}
+
+	show_in_tech = tech_mega_engineering
+	show_tech_unlock_if = { is_nomadic = yes }
+
+	inline_script = {
+		script = jobs/zone_soldiers_add
+		AMOUNT = 150
+	}
+
+	planet_modifier = {
+		planet_soldiers_alloys_upkeep_add = 0.50
+		planet_soldiers_rare_crystals_upkeep_add = 0.15
+		planet_soldiers_exotic_gases_upkeep_add = 0.15
+		planet_soldiers_volatile_motes_upkeep_add = 0.15
+		weapon_kinetic_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
+		weapon_explosive_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
+		weapon_energy_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
+		weapon_strike_craft_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
+	}
+
+	zone_sets = {
+		xhk_worldark_ordinance
+	}
+
+	swap_type =  district_xhk_worldark_full_batteries
+	swap_type_weight = 5
+
+	ai_weight_coefficient = 0.5
+	ai_priority = 10
+}
+
 zone_xhk_worldark_darkmatter = {
 	icon = GFX_giga_district_specialization_dark_matter
-	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_30 }
+	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_32 }
 
 	included_building_sets = {
 		physics
@@ -1020,7 +1113,7 @@ zone_xhk_worldark_darkmatter = {
 
 zone_xhk_worldark_utilbay = {
 	icon = GFX_district_specialization_urban
-	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_31 }
+	inline_script = { script = bpv_replace/xhk_worldark_zones_inline_33 }
 
 	triggered_district_planet_modifier = {
 		potential = {

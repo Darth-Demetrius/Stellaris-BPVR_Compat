@@ -35,7 +35,8 @@ district_ark_city = {
 		}
 	}
 
-	unlock = { # planet scope
+	allow = { # planet scope
+		uses_district_set = nomad
 		owner = {
 			OR = {
 				has_technology = tech_industrial_city
@@ -43,14 +44,6 @@ district_ark_city = {
 				has_origin_primitive_player = no
 			}
 		}
-	}
-
-	allow = {
-		uses_district_set = nomad
-	}
-
-	prerequisites = {
-		tech_industrial_city
 	}
 
 	conversion_ratio = 1
