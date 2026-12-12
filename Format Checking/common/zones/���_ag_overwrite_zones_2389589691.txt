@@ -1,0 +1,111 @@
+inline_script = {
+  script = bpv_merger_of_rules/toggled_code
+  code = "
+zone_anglers = {
+	icon = GFX_district_specialization_angler
+	base_buildtime = @zone_buildtime
+
+	potential = {
+		hidden_trigger = {
+			owner = {
+				is_anglers_empire = yes
+			}
+		}
+		OR = {
+			is_wet = yes
+			owner = {
+				is_nomadic = yes
+			}
+		}
+	}
+
+	unlock = {
+		hidden_trigger = {
+			owner = {
+				is_anglers_empire = yes
+			}
+		}
+		OR = {
+			is_wet = yes
+			owner = {
+				is_nomadic = yes
+			}
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
+		}
+	}
+
+	inline_script = {
+		script = pop_jobs/ag_add_food_jobs
+		ag_target_scope = district_planet
+		ag_type = zone
+		ag_base_amount = @scaling_district_1_job
+		ag_multiplier = 1
+		ag_divide = 2
+	}
+	inline_script = {
+		script = pop_jobs/ag_add_consumer_goods_jobs
+		ag_target_scope = district_planet
+		ag_type = zone
+		ag_base_amount = @scaling_district_1_job
+		ag_multiplier = 1
+		ag_divide = 2
+	}
+
+	zone_sets = {
+		food
+	}
+
+    excluded_building_sets = {
+        ag_disallowed_in_all_zones
+        ag_disallowed_in_all_vanilla_zones
+    }
+	included_building_sets = {
+        ag_allowed_in_all_zones
+        ag_allowed_in_all_vanilla_zones
+		farming
+		hydroponics
+		fallen_empire_farming
+		farming_automation
+	}
+
+	planet_modifier = {
+		zone_building_slots_add = @BPV_CITY_SLOT
+	}
+
+	ai_priority = 5
+	convert_to = {
+		ag_double_zone_food_01
+		ag_double_zone_food_02
+		ag_double_zone_food_03
+		zone_azur_3
+		zone_kuat_industry
+		zone_wsg_dr_industrial
+		zone_wsg_arcology_neo
+		zone_wsg_arcology_neo_alpha
+		zone_wsg_dr_roller_coaster
+		zone_rw_sh_goods
+		zone_wsg_sh_pantsu_shpc
+		zone_wsg_auto_uf_hyperdimensional_matter
+		zone_wsg_rw_auto_uf_rare_resource
+		zone_wsg_rw_auto_uf_hyperdimensional_matter
+		zone_wsg_uf_glory_auto_industry
+		zone_wsg_uf_glory_auto_rare_resource
+		zone_wsg_uf_glory_auto_hyperdimensional_matter
+		zone_wsg_uf_hyperdimensional_matter
+		zone_wsg_rw_water_food
+	}
+}
+
+  "
+  toggle = @has_ancient_empire
+}
